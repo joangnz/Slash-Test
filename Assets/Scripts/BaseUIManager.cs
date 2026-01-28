@@ -1,28 +1,16 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UIManager : MonoBehaviour
+public class BaseUIManager : MonoBehaviour
 {
     [SerializeField] private Button createButton;
     [SerializeField] private Button showButton;
-    [SerializeField] private Image mouseScan;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [SerializeField] private MoveCreationManager MoveCreator;
 
     public void OpenUI()
     {
         gameObject.SetActive(true);
-        mouseScan.gameObject.SetActive(false);
+        MoveCreator.gameObject.SetActive(false);
         createButton.gameObject.SetActive(true);
         showButton.gameObject.SetActive(true);
     }
@@ -36,7 +24,8 @@ public class UIManager : MonoBehaviour
 
     public void OnCreateClicked()
     {
-
+        MoveCreator.gameObject.SetActive(true);
+        MoveCreator.NewMove();
     }
 
     public void OnShowClicked()
