@@ -63,12 +63,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputSystem
   cc: {fileID: 6315274018131949321}
   cam: {fileID: 4298066128830303877}
+  UIManager: {fileID: 8097867026531305921, guid: 2e482d29da674ec47be08940726a1686, type: 3}
   cameraPivot: {fileID: 811989297905610508}
   mouseSensitivity: 0.3
   controllerSensitivity: 100
   minPitch: -80
   maxPitch: 80
-  rotationSmoothTime: 0.1
   moveSpeed: 3
 --- !u!143 &6315274018131949321
 CharacterController:
