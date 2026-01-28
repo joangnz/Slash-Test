@@ -5,6 +5,7 @@ public class PlayerInputSystem : MonoBehaviour
 {
     [SerializeField] private CharacterController cc;
     [SerializeField] private Camera cam;
+    [SerializeField] private UIManager UIManager;
 
     private InputAction moveAction;
     private InputAction lookAction;
@@ -18,7 +19,6 @@ public class PlayerInputSystem : MonoBehaviour
     [SerializeField] private float controllerSensitivity = 100f;
     [SerializeField] private float minPitch = -80f;
     [SerializeField] private float maxPitch = 80f;
-    [SerializeField] private float rotationSmoothTime = 0.1f;
 
     private float pitch;
     private float currentYaw;
@@ -43,6 +43,9 @@ public class PlayerInputSystem : MonoBehaviour
 
         interactAction = InputSystem.actions.FindAction("Interact");
         interactAction.Enable();
+
+        UIManager = Instantiate(UIManager.gameObject, transform).GetComponent<UIManager>();
+        UIManager.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
@@ -60,20 +63,17 @@ public class PlayerInputSystem : MonoBehaviour
             MovePlayer();
             MoveCamera();
         }
-        else
-        {
-
-        }
     }
 
     private void SwitchInputMode()
     {
         if (inputMode == InputMode.Movement)
         {
-            inputMode = InputMode.Attack;
+            inputMode = InputMode.UI;
 
             Cursor.lockState = CursorLockMode.Confined;
             Cursor.visible = true;
+            UIManager.OpenUI();
         }
         else
         {
@@ -81,6 +81,7 @@ public class PlayerInputSystem : MonoBehaviour
 
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+            UIManager.CloseUI();
         }
 
         Debug.Log("Switched to " + inputMode.ToString());
