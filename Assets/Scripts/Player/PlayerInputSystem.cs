@@ -5,7 +5,7 @@ public class PlayerInputSystem : MonoBehaviour
 {
     [SerializeField] private CharacterController cc;
     [SerializeField] private Camera cam;
-    [SerializeField] private UIManager UIManager;
+    [SerializeField] private BaseUIManager UIManager;
 
     private InputAction moveAction;
     private InputAction lookAction;
@@ -44,17 +44,17 @@ public class PlayerInputSystem : MonoBehaviour
         interactAction = InputSystem.actions.FindAction("Interact");
         interactAction.Enable();
 
-        UIManager = Instantiate(UIManager.gameObject, transform).GetComponent<UIManager>();
+        UIManager = Instantiate(UIManager.gameObject, transform).GetComponent<BaseUIManager>();
         UIManager.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
-        HandleInput();
+        
     }
 
-    private void HandleInput()
+    public void HandleInput()
     {
         if (interactAction.WasPressedThisFrame()) SwitchInputMode();
 
