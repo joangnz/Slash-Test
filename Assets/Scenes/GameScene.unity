@@ -347,6 +347,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TargetTest
       objectReference: {fileID: 0}
+    - target: {fileID: 7421099339302525054, guid: 52a3d9c313d4a81418e311894e3ee0e3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
