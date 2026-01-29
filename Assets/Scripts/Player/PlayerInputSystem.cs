@@ -10,20 +10,22 @@ public class PlayerInputSystem : MonoBehaviour
     // Input Actions
     private InputAction moveAction;
     private InputAction lookAction;
-    private InputAction openUIAction;
+    private InputAction toggleUIAction;
     private InputAction lockToggleAction;
 
     private MouseInputMode mouseInputMode;
 
+    private LayerMask characterLayer;
+
     // Camera
     [SerializeField] private float mouseSensitivity = .3f;
     [SerializeField] private float controllerSensitivity = 100f;
-    [SerializeField] private readonly float minPitch = -80f;
-    [SerializeField] private readonly float maxPitch = 80f;
-    [SerializeField] private float smoothSpeed = 1f;
-
-    private float pitch = 0f;
+    [SerializeField] private float detect = 35f;
+    [SerializeField] private float smoothSpeed = 10f;
+    private readonly float minPitch = -80f;
+    private readonly float maxPitch = 80f;
     private float yaw = 0f;
+    private float pitch = 0f;
 
     [SerializeField] private GameObject target;
 
@@ -31,6 +33,8 @@ public class PlayerInputSystem : MonoBehaviour
 
     private void Awake()
     {
+        characterLayer = LayerMask.GetMask("Character");
+
         mouseInputMode = MouseInputMode.Free;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -45,8 +49,8 @@ public class PlayerInputSystem : MonoBehaviour
         lookAction = InputSystem.actions.FindAction("Look");
         lookAction.Enable();
 
-        openUIAction = InputSystem.actions.FindAction("OpenUI");
-        openUIAction.Enable();
+        toggleUIAction = InputSystem.actions.FindAction("ToggleUI");
+        toggleUIAction.Enable();
 
         lockToggleAction = InputSystem.actions.FindAction("LockToggle");
         lockToggleAction.Enable();
@@ -58,12 +62,12 @@ public class PlayerInputSystem : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     public void HandleInput()
     {
-        if (openUIAction.WasPressedThisFrame()) SwitchInputMode(MouseInputMode.UI);
+        if (toggleUIAction.WasPressedThisFrame()) ToggleUI();
         if (lockToggleAction.WasPressedThisFrame())
         {
             if (mouseInputMode == MouseInputMode.Lock) SwitchInputMode(MouseInputMode.Free);
@@ -78,12 +82,19 @@ public class PlayerInputSystem : MonoBehaviour
         }
     }
 
+    private void ToggleUI()
+    {
+        if (mouseInputMode != MouseInputMode.UI) SwitchInputMode(MouseInputMode.UI);
+        else SwitchInputMode(MouseInputMode.Free);
+    }
+
     private void SwitchInputMode(MouseInputMode mode)
     {
         switch (mode)
         {
             case MouseInputMode.UI:
                 lockToggleAction.Disable();
+                moveAction.Disable();
 
                 mouseInputMode = MouseInputMode.UI;
 
@@ -100,6 +111,9 @@ public class PlayerInputSystem : MonoBehaviour
                 UIManager.CloseUI();
                 break;
             default:
+                lockToggleAction.Enable();
+                moveAction.Enable();
+
                 mouseInputMode = MouseInputMode.Free;
 
                 Cursor.lockState = CursorLockMode.Locked;
@@ -142,13 +156,29 @@ public class PlayerInputSystem : MonoBehaviour
     private void HandleCamera()
     {
         if (mouseInputMode == MouseInputMode.Lock) LockCamera();
-        else MoveCamera();
+        else if (mouseInputMode == MouseInputMode.Free) MoveCamera();
     }
 
     private bool GetTargetOnScreen()
     {
+        for (float y = -detect; y <= detect; y += detect/10)
+        {
+            for (float p = -detect; p <= detect; p += detect/10)
+            {
+                Vector3 dir = Quaternion.Euler(p, y, 0)*cam.transform.forward;
+                Debug.DrawRay(cam.transform.position, dir, Color.green);
+                if (Physics.Raycast(cam.transform.position, dir, out RaycastHit hit, 50, characterLayer))
+                {
+                    if (hit.collider == null) continue;
 
-        return true;
+                    target = hit.collider.gameObject;
+                    return true;
+                }
+            }
+        }
+
+        target = null;
+        return false;
     }
 
     private void LockCamera()
@@ -159,12 +189,22 @@ public class PlayerInputSystem : MonoBehaviour
         // Convert the direction to a Quaternion
         Quaternion targetRotation = Quaternion.LookRotation(direction);
 
-        // Use Slerp to rotate the camera from its current rotation to the target rotation with a speed
-        cam.transform.rotation = Quaternion.Slerp(
-            cam.transform.rotation,
-            targetRotation,
+        // Use Slerp to rotate the player and camera from its current rotation to the target rotation with a speed
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            Quaternion.Euler(0f, targetRotation.eulerAngles.y, 0f),
             Time.deltaTime * smoothSpeed
         );
+
+        cam.transform.localRotation = Quaternion.Slerp(
+            cam.transform.localRotation,
+            Quaternion.Euler(targetRotation.eulerAngles.x, 0f, 0f),
+            Time.deltaTime * smoothSpeed
+        );
+
+        // Update yaw and pitch in Free mode
+        yaw = transform.rotation.eulerAngles.y;
+        pitch = cam.transform.rotation.eulerAngles.x;
     }
 
     private void MoveCamera()
