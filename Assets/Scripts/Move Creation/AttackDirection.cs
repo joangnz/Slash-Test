@@ -1,4 +1,4 @@
-public enum MoveDirection
+public enum AttackDirection
 {
     Thrust,
     North,

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class MoveCreationManager : MonoBehaviour
 {
-    private Move newMove;
+    private Attack newMove;
 
     public void NewMove()
     {
@@ -14,17 +14,13 @@ public class MoveCreationManager : MonoBehaviour
 
     }
 
-    private void EditMove(MoveDirection direction, bool start)
+    private void EditMove(AttackDirection direction, bool start)
     {
         if (start) newMove.MoveStartDirection = direction;
         else newMove.MoveEndDirection = direction;
     }
-    private void EditMove(MoveType type)
+    private void EditMove(AttackType type)
     {
         newMove.MoveType = type;
-    }
-    private void EditMove(MoveHeight height)
-    {
-        newMove.MoveHeight = height;
     }
 }

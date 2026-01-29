@@ -1,4 +1,4 @@
-public enum MoveHeight
+public enum AttackHeight
 {
     Head,
     Torso,

@@ -1,4 +1,4 @@
-public enum MoveType 
+public enum AttackType 
 {
     Normal,
     Heavy,
