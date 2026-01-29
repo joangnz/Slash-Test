@@ -9,9 +9,14 @@ public class AttackCreationManager : MonoBehaviour
         newMove =  new();
     }
 
-    private void SaveMove()
+    public void SaveMove()
     {
 
+    }
+
+    public void CancelMove()
+    {
+        newMove = null;
     }
 
     private void EditMove(AttackDirection direction, bool start)

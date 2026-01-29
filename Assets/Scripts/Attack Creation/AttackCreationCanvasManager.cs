@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class AttackCreationCanvasManager : MonoBehaviour
 {
     [SerializeField] private GameObject baseUI;
-    [SerializeField] private AttackCreationManager MoveCreator;
+    [SerializeField] private AttackCreationManager AttackCreator;
     [SerializeField] private GameObject attackList;
 
     public void OpenUI()
@@ -23,20 +23,34 @@ public class AttackCreationCanvasManager : MonoBehaviour
     private void HideAll()
     {
         baseUI.SetActive(false);
-        MoveCreator.gameObject.SetActive(false);
+        AttackCreator.gameObject.SetActive(false);
         attackList.SetActive(false);
     }
 
     public void OnCreateClicked()
     {
         HideAll();
-        MoveCreator.gameObject.SetActive(true);
-        MoveCreator.NewMove();
+        AttackCreator.gameObject.SetActive(true);
+        AttackCreator.NewMove();
     }
 
     public void OnShowClicked()
     {
         HideAll();
         attackList.SetActive(true);
+    }
+
+    public void OnCancelClicked()
+    {
+        HideAll();
+        AttackCreator.CancelMove();
+        baseUI.SetActive(true);
+    }
+
+    public void OnCreateConfirm()
+    {
+        HideAll();
+        AttackCreator.SaveMove();
+        baseUI.SetActive(true);
     }
 }
