@@ -16,11 +16,11 @@ public class MoveCreationManager : MonoBehaviour
 
     private void EditMove(AttackDirection direction, bool start)
     {
-        if (start) newMove.MoveStartDirection = direction;
-        else newMove.MoveEndDirection = direction;
+        if (start) newMove.AttackStartDirection = direction;
+        else newMove.AttackEndDirection = direction;
     }
     private void EditMove(AttackType type)
     {
-        newMove.MoveType = type;
+        newMove.AttackType = type;
     }
 }
