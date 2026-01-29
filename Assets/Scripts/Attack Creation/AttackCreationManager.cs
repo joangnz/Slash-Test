@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MoveCreationManager : MonoBehaviour
+public class AttackCreationManager : MonoBehaviour
 {
     private Attack newMove;
 

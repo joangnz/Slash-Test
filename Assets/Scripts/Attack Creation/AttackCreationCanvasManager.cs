@@ -1,39 +1,42 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class BaseUIManager : MonoBehaviour
+public class AttackCreationCanvasManager : MonoBehaviour
 {
     [SerializeField] private GameObject baseUI;
-    [SerializeField] private Button createButton;
-    [SerializeField] private Button showButton;
-    [SerializeField] private MoveCreationManager MoveCreator;
+    [SerializeField] private AttackCreationManager MoveCreator;
+    [SerializeField] private GameObject attackList;
 
     public void OpenUI()
     {
         gameObject.SetActive(true);
+        HideAll();
         baseUI.SetActive(true);
-        MoveCreator.gameObject.SetActive(false);
-        createButton.gameObject.SetActive(true);
-        showButton.gameObject.SetActive(true);
     }
 
     public void CloseUI()
     {
+        HideAll();
         gameObject.SetActive(false);
+    }
+
+    private void HideAll()
+    {
         baseUI.SetActive(false);
-        createButton.gameObject.SetActive(false);
-        showButton.gameObject.SetActive(false);
+        MoveCreator.gameObject.SetActive(false);
+        attackList.SetActive(false);
     }
 
     public void OnCreateClicked()
     {
-        baseUI.SetActive(false);
+        HideAll();
         MoveCreator.gameObject.SetActive(true);
         MoveCreator.NewMove();
     }
 
     public void OnShowClicked()
     {
-
+        HideAll();
+        attackList.SetActive(true);
     }
 }

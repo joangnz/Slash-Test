@@ -5,7 +5,7 @@ public class PlayerInputSystem : MonoBehaviour
 {
     [SerializeField] private CharacterController cc;
     [SerializeField] private Camera cam;
-    [SerializeField] private BaseUIManager UIManager;
+    [SerializeField] private AttackCreationCanvasManager UIManager;
 
     // Input Actions
     private InputAction moveAction;
@@ -55,7 +55,7 @@ public class PlayerInputSystem : MonoBehaviour
         lockToggleAction = InputSystem.actions.FindAction("LockToggle");
         lockToggleAction.Enable();
 
-        UIManager = Instantiate(UIManager.gameObject, transform).GetComponent<BaseUIManager>();
+        UIManager = Instantiate(UIManager.gameObject, transform).GetComponent<AttackCreationCanvasManager>();
         UIManager.gameObject.SetActive(false);
     }
 
