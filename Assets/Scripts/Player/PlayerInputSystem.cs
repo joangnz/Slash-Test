@@ -18,8 +18,9 @@ public class PlayerInputSystem : MonoBehaviour
     // Camera
     [SerializeField] private float mouseSensitivity = .3f;
     [SerializeField] private float controllerSensitivity = 100f;
-    [SerializeField] private float minPitch = -80f;
-    [SerializeField] private float maxPitch = 80f;
+    [SerializeField] private readonly float minPitch = -80f;
+    [SerializeField] private readonly float maxPitch = 80f;
+    [SerializeField] private float smoothSpeed = 1f;
 
     private float pitch = 0f;
     private float yaw = 0f;
@@ -91,6 +92,7 @@ public class PlayerInputSystem : MonoBehaviour
                 UIManager.OpenUI();
                 break;
             case MouseInputMode.Lock:
+                if (!GetTargetOnScreen()) break;
                 mouseInputMode = MouseInputMode.Lock;
 
                 Cursor.lockState = CursorLockMode.Locked;
@@ -143,26 +145,49 @@ public class PlayerInputSystem : MonoBehaviour
         else MoveCamera();
     }
 
+    private bool GetTargetOnScreen()
+    {
+
+        return true;
+    }
+
     private void LockCamera()
     {
-        cam.transform.LookAt(target.transform.position);
+        // To get the direction, substract player pos from target pos
+        Vector3 direction = target.transform.position - cam.transform.position;
+
+        // Convert the direction to a Quaternion
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+        // Use Slerp to rotate the camera from its current rotation to the target rotation with a speed
+        cam.transform.rotation = Quaternion.Slerp(
+            cam.transform.rotation,
+            targetRotation,
+            Time.deltaTime * smoothSpeed
+        );
     }
 
     private void MoveCamera()
     {
         Vector2 lookValue = lookAction.ReadValue<Vector2>();
 
+        // Mouse sensivity doesn't need deltaTime
         bool isMouse = lookAction.activeControl?.device is Mouse;
         float sensitivity = isMouse ? mouseSensitivity : controllerSensitivity * Time.deltaTime;
 
-        // Apply yaw to the player body (horizontal look)
+        // The yaw (x) = horizontal input * input sensitivity
         yaw += lookValue.x * sensitivity;
+
+        // Apply yaw in the Player's rotation
         transform.rotation = Quaternion.Euler(0f, yaw, 0f);
 
-        // Apply pitch to the camera (vertical look)
+        // The pitch (y) = vertical input * input sensitivity
         pitch -= lookValue.y * sensitivity;
+
+        // Mathf.Clamp sets the pitch between a min and a max
         pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
 
+        // Apply pitch to the camera
         cam.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
     }
 }
