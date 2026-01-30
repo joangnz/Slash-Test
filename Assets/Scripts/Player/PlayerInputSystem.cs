@@ -104,13 +104,14 @@ public class PlayerInputSystem : MonoBehaviour
                 break;
             case MouseInputMode.Lock:
                 if (!GetTargetOnScreen()) break;
+                toggleUIAction.Disable();
                 mouseInputMode = MouseInputMode.Lock;
 
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
-                UIManager.CloseUI();
                 break;
             default:
+                toggleUIAction.Enable();
                 lockToggleAction.Enable();
                 moveAction.Enable();
 
@@ -121,8 +122,6 @@ public class PlayerInputSystem : MonoBehaviour
                 UIManager.CloseUI();
                 break;
         }
-
-        Debug.Log("Switched to " + mouseInputMode.ToString());
     }
 
     private void HandleMovement()
