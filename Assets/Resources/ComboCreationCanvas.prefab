@@ -2561,7 +2561,7 @@ GameObject:
   - component: {fileID: 1543860945423117566}
   - component: {fileID: 8604547171822305991}
   m_Layer: 5
-  m_Name: AttackCreationCanvas
+  m_Name: ComboCreationCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
