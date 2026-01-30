@@ -40,7 +40,7 @@ public class AttackCreationCanvasManager : MonoBehaviour
         attackList.SetActive(true);
     }
 
-    public void OnCancelClicked()
+    public void OnReturnClicked()
     {
         HideAll();
         AttackCreator.CancelMove();
