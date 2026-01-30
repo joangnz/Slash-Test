@@ -30,7 +30,7 @@ public class ComboCreationCanvasManager : MonoBehaviour
     {
         HideAll();
         ComboCreator.gameObject.SetActive(true);
-        ComboCreator.NewMove();
+        ComboCreator.NewCombo();
     }
 
     public void OnShowClicked()
@@ -42,14 +42,14 @@ public class ComboCreationCanvasManager : MonoBehaviour
     public void OnReturnClicked()
     {
         HideAll();
-        ComboCreator.CancelMove();
+        ComboCreator.CancelCombo();
         baseUI.SetActive(true);
     }
 
     public void OnCreateConfirm()
     {
         HideAll();
-        ComboCreator.SaveMove();
+        ComboCreator.SaveCombo();
         baseUI.SetActive(true);
     }
 }

@@ -1,31 +1,39 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ComboCreationManager : MonoBehaviour
 {
-    private Attack newMove;
+    private List<Attack> newCombo;
 
-    public void NewMove()
+    public void NewCombo()
     {
-        newMove =  new();
+        newCombo =  new();
     }
 
-    public void SaveMove()
+    public void SaveCombo()
     {
 
     }
 
-    public void CancelMove()
+    public void CancelCombo()
     {
-        newMove = null;
+        newCombo = null;
     }
 
-    private void EditMove(AttackDirection direction, bool start)
+    public void AddAttack()
     {
-        if (start) newMove.AttackStartDirection = direction;
-        else newMove.AttackEndDirection = direction;
+        newCombo.Add(new());
     }
-    private void EditMove(AttackType type)
+
+    private void EditAttack(Attack attack, AttackDirection? startDir, AttackDirection? endDir)
     {
-        newMove.AttackType = type;
+        if (startDir.HasValue) attack.AttackStartDirection = startDir.Value;
+        if (endDir.HasValue) attack.AttackEndDirection = endDir.Value;
+    }
+
+    private void EditAttack(Attack attack, AttackType type)
+    {
+        attack.AttackType = type;
     }
 }
