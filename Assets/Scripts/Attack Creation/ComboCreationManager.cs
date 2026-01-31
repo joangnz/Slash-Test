@@ -4,9 +4,14 @@ using UnityEngine.UI;
 
 public class ComboCreationManager : MonoBehaviour
 {
-    [SerializeField] VerticalLayoutGroup AttacksVerticalLayout;
     [SerializeField] HorizontalLayoutGroup AttackHorizontalLayout;
+    VerticalLayoutGroup AttacksVerticalLayout;
     private List<Attack> newCombo;
+
+    private void Awake()
+    {
+        AttacksVerticalLayout = GetComponentInChildren<VerticalLayoutGroup>();
+    }
 
     public void NewCombo()
     {

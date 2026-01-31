@@ -13,6 +13,10 @@ public class Attack : MonoBehaviour
     [SerializeField] private Button StartDirBut;
     [SerializeField] private Button EndDirBut, AttackTypeBut, DeleteBut;
 
+    [Header("TextMeshPro")]
+    [SerializeField] private TextMeshProUGUI StartDirTMP;
+    [SerializeField] private TextMeshProUGUI EndDirTMP, AttackTypeTMP;
+
     HorizontalLayoutGroup selectionSibling;
 
     private bool start;
@@ -21,24 +25,15 @@ public class Attack : MonoBehaviour
     public AttackDirection AttackEndDirection { get; set; }
     public AttackType AttackType { get; set; }
 
-    public Attack()
+    private void Awake()
     {
-
+        StartDirBut.onClick.AddListener(OnClickStartDir);
+        EndDirBut.onClick.AddListener(OnClickEndDir);
+        AttackTypeBut.onClick.AddListener(OnClickType);
+        DeleteBut.onClick.AddListener(OnDelete);
     }
 
-    public Attack(AttackDirection startDir, AttackDirection endDir, AttackType moveType)
-    {
-        AttackStartDirection = startDir;
-        if (startDir == AttackDirection.Thrust) AttackEndDirection = startDir;
-        else AttackEndDirection = endDir;
-        AttackType = moveType;
-
-        StartDirBut.GetComponent<TextMeshPro>().text = startDir.ToString();
-        EndDirBut.GetComponent<TextMeshPro>().text = endDir.ToString();
-        AttackTypeBut.GetComponent<TextMeshPro>().text = moveType.ToString();
-    }
-
-    public void OnClickStarDir()
+    public void OnClickStartDir()
     {
         if (selectionSibling != null) Destroy(selectionSibling.gameObject);
         selectionSibling = Instantiate(DirectionSelectionPanel, transform.parent);
@@ -75,36 +70,32 @@ public class Attack : MonoBehaviour
         string direction = tmp.text;
         if (Enum.TryParse(direction, true, out AttackDirection parsedDirection))
         {
-            if (start) SetStartDirection(parsedDirection);
-            else SetEndDirection(parsedDirection);
+            SetDirection(start, parsedDirection);
         }
     }
 
     public void OnSelectType(TextMeshProUGUI tmp)
     {
         string type = tmp.text;
-        if (Enum.TryParse(type, true, out AttackType parsedType))
+        if (Enum.TryParse(type, true, out AttackType parsedType)) SetAttackType(parsedType);
+    }
+
+    private void SetDirection(bool start, AttackDirection direction)
+    {
+        if (start)
         {
-            SetAttackType(parsedType);
+            StartDirTMP.text = direction.ToString();
+            AttackStartDirection = direction;
+        } else
+        {
+            EndDirTMP.text = direction.ToString();
+            AttackEndDirection = direction;
         }
-    }
-
-    private void SetStartDirection(AttackDirection direction)
-    {
-        Debug.Log(direction.ToString());
-        StartDirBut.GetComponentInChildren<TextMeshProUGUI>().text = direction.ToString();
-        AttackStartDirection = direction;
-    }
-
-    private void SetEndDirection(AttackDirection direction)
-    {
-        EndDirBut.GetComponentInChildren<TextMeshProUGUI>().text = direction.ToString();
-        AttackEndDirection = direction;
     }
 
     private void SetAttackType(AttackType type)
     {
-        AttackTypeBut.GetComponentInChildren<TextMeshProUGUI>().text = type.ToString();
+        AttackTypeTMP.text = type.ToString();
         AttackType = type;
     }
 
