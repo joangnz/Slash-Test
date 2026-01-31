@@ -82,7 +82,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1411453735423720519}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8714552346046208470}
+        m_TargetAssemblyTypeName: Attack, Assembly-CSharp
+        m_MethodName: OnClickType
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &1257217401694918135
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -438,7 +450,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1543.5364, y: 150}
+  m_SizeDelta: {x: 1500, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8714552346046208470
 MonoBehaviour:
@@ -452,6 +464,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2b6c3480d18d5c4e92441d657cb2bfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Attack
+  DirectionSelectionPanel: {fileID: 4599339495050968533, guid: 6d1b8bd6f40107140be773e172242037, type: 3}
+  TypeSelectionPanel: {fileID: 4599339495050968533, guid: 8ad72da263f04d4449ca097da008654e, type: 3}
   StartDirBut: {fileID: 3558941048584793412}
   EndDirBut: {fileID: 191580672543731105}
   AttackTypeBut: {fileID: 5727122191336319843}
@@ -475,11 +489,11 @@ MonoBehaviour:
     m_Bottom: 20
   m_ChildAlignment: 3
   m_Spacing: 100
-  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 1
   m_ChildControlWidth: 0
   m_ChildControlHeight: 0
-  m_ChildScaleWidth: 0
+  m_ChildScaleWidth: 1
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
 --- !u!222 &1755309782749666874
@@ -602,7 +616,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8269781752072130744}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8714552346046208470}
+        m_TargetAssemblyTypeName: Attack, Assembly-CSharp
+        m_MethodName: OnClickEndDir
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &5620825585333828404
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -723,7 +749,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 256073587473852009}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8714552346046208470}
+        m_TargetAssemblyTypeName: Attack, Assembly-CSharp
+        m_MethodName: OnDelete
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &1915049059004853810
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1118,7 +1156,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1009626788120055595}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8714552346046208470}
+        m_TargetAssemblyTypeName: Attack, Assembly-CSharp
+        m_MethodName: OnClickStarDir
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &7244274628043438386
 CanvasRenderer:
   m_ObjectHideFlags: 0

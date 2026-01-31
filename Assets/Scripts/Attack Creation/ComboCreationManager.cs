@@ -1,14 +1,19 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ComboCreationManager : MonoBehaviour
 {
+    [SerializeField] VerticalLayoutGroup AttacksVerticalLayout;
+    [SerializeField] HorizontalLayoutGroup AttackHorizontalLayout;
     private List<Attack> newCombo;
 
     public void NewCombo()
     {
+        foreach(Transform t in AttacksVerticalLayout.transform) Destroy(t.gameObject);
         newCombo =  new();
+        AddAttack();
+        newCombo[0].ToggleDelete(false);
     }
 
     public void SaveCombo()
@@ -23,7 +28,7 @@ public class ComboCreationManager : MonoBehaviour
 
     public void AddAttack()
     {
-        newCombo.Add(new());
+        newCombo.Add(Instantiate(AttackHorizontalLayout, AttacksVerticalLayout.transform).GetComponent<Attack>());
     }
 
     private void EditAttack(Attack attack, AttackDirection? startDir, AttackDirection? endDir)
@@ -35,5 +40,21 @@ public class ComboCreationManager : MonoBehaviour
     private void EditAttack(Attack attack, AttackType type)
     {
         attack.AttackType = type;
+    }
+
+    private void OnAttackDeleted()
+    {
+        Attack[] attacks = GetComponentsInChildren<Attack>();
+        if (attacks.Length == 1)
+        {
+            attacks[0].ToggleDelete(false);
+        }
+        else
+        {
+            foreach (Attack attack in attacks)
+            {
+                attack.ToggleDelete(true);
+            }
+        }
     }
 }
