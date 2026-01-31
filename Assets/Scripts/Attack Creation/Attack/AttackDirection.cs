@@ -1,12 +1,12 @@
 public enum AttackDirection
 {
-    Thrust,
     North,
-    East,
-    South,
-    West,
     NorthEast,
-    NorthWest,
+    East,
     SouthEast,
-    SouthWest
+    South,
+    SouthWest,
+    West,
+    NorthWest,
+    Thrust
 }
