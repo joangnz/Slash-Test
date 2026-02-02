@@ -82,7 +82,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1411453735423720519}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8714552346046208470}
+        m_TargetAssemblyTypeName: Attack, Assembly-CSharp
+        m_MethodName: OnClickType
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &1257217401694918135
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -607,7 +619,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8269781752072130744}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8714552346046208470}
+        m_TargetAssemblyTypeName: Attack, Assembly-CSharp
+        m_MethodName: OnClickEndDir
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &5620825585333828404
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -728,7 +752,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 256073587473852009}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8714552346046208470}
+        m_TargetAssemblyTypeName: Attack, Assembly-CSharp
+        m_MethodName: OnDelete
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &1915049059004853810
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1123,7 +1159,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1009626788120055595}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8714552346046208470}
+        m_TargetAssemblyTypeName: Attack, Assembly-CSharp
+        m_MethodName: OnClickStartDir
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &7244274628043438386
 CanvasRenderer:
   m_ObjectHideFlags: 0

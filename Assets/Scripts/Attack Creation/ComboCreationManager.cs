@@ -44,7 +44,7 @@ public class ComboCreationManager : MonoBehaviour
 
     private void EditAttack(Attack attack, AttackType type)
     {
-        attack.AttackType = type;
+        attack.attackType = type;
     }
 
     private void OnAttackDeleted()

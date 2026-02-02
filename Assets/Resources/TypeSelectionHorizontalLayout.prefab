@@ -82,19 +82,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5054349825230467719}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8714552346046208470, guid: eab90a19892d3024aa0bebbb5ddc09b1, type: 3}
-        m_TargetAssemblyTypeName: Attack, Assembly-CSharp
-        m_MethodName: OnSelectType
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 5068505628441890123}
-          m_ObjectArgumentAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!222 &4243240772750216434
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -215,19 +203,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8076730845014400549}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8714552346046208470, guid: eab90a19892d3024aa0bebbb5ddc09b1, type: 3}
-        m_TargetAssemblyTypeName: Attack, Assembly-CSharp
-        m_MethodName: OnSelectType
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 3742993179301987691}
-          m_ObjectArgumentAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!222 &2915664587164662481
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -622,19 +598,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2876021755657350256}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8714552346046208470, guid: eab90a19892d3024aa0bebbb5ddc09b1, type: 3}
-        m_TargetAssemblyTypeName: Attack, Assembly-CSharp
-        m_MethodName: OnSelectType
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 5267923989443103562}
-          m_ObjectArgumentAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!222 &8494970417958243072
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -819,6 +783,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4508059937449611889}
+  - component: {fileID: -6223645976072787458}
+  - component: {fileID: -4726975225731592935}
   - component: {fileID: 4599339495050968533}
   - component: {fileID: 6503881793375999357}
   - component: {fileID: 5180503571734597458}
@@ -851,6 +817,34 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1543.5364, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &-6223645976072787458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5969194152417375232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91ee58ffe3b724747b04ecfae0573a71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TypeSelection
+  normalButton: {fileID: 5492856853083949508}
+  heavyButton: {fileID: 8138601859305996690}
+  feintButton: {fileID: 8421813015264963895}
+--- !u!114 &-4726975225731592935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5969194152417375232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: febb52b2dc5f49c4582bae4db1999556, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectionSibling
+  attack: {fileID: 0}
 --- !u!114 &4599339495050968533
 MonoBehaviour:
   m_ObjectHideFlags: 0

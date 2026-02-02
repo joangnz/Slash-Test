@@ -17,43 +17,60 @@ public class Attack : MonoBehaviour
     [SerializeField] private TextMeshProUGUI StartDirTMP;
     [SerializeField] private TextMeshProUGUI EndDirTMP, AttackTypeTMP;
 
-    HorizontalLayoutGroup selectionSibling;
+    SelectionSibling selectionSibling;
 
-    private bool start;
+    private bool selStart, selEnd, selType = false;
 
     public AttackDirection AttackStartDirection { get; set; }
     public AttackDirection AttackEndDirection { get; set; }
-    public AttackType AttackType { get; set; }
-
-    private void Awake()
-    {
-        StartDirBut.onClick.AddListener(OnClickStartDir);
-        EndDirBut.onClick.AddListener(OnClickEndDir);
-        AttackTypeBut.onClick.AddListener(OnClickType);
-        DeleteBut.onClick.AddListener(OnDelete);
-    }
+    public AttackType attackType { get; set; }
 
     public void OnClickStartDir()
     {
-        if (selectionSibling != null) Destroy(selectionSibling.gameObject);
-        selectionSibling = Instantiate(DirectionSelectionPanel, transform.parent);
+        DestroySelectionSibling();
+        if (selStart)
+        {
+            selStart = false;
+            return;
+        }
+        selectionSibling = Instantiate(DirectionSelectionPanel, transform.parent).GetComponent<SelectionSibling>();
         selectionSibling.transform.SetSiblingIndex(transform.GetSiblingIndex()+1);
-        start = true;
+        selectionSibling.Init();
+
+        selStart = true;
+        selEnd = selType = false;
     }
 
     public void OnClickEndDir()
     {
-        if (selectionSibling != null) Destroy(selectionSibling.gameObject);
-        selectionSibling = Instantiate(DirectionSelectionPanel, transform.parent);
+        DestroySelectionSibling();
+        if (selEnd)
+        {
+            selEnd = false;
+            return;
+        }
+        selectionSibling = Instantiate(DirectionSelectionPanel, transform.parent).GetComponent<SelectionSibling>();
         selectionSibling.transform.SetSiblingIndex(transform.GetSiblingIndex()+1);
-        start = false;
+        selectionSibling.Init();
+
+        selEnd = true;
+        selStart = selType = false;
     }
 
     public void OnClickType()
     {
-        if (selectionSibling != null) Destroy(selectionSibling.gameObject);
-        selectionSibling = Instantiate(TypeSelectionPanel, transform.parent);
+        DestroySelectionSibling();
+        if (selType)
+        {
+            selType = false;
+            return;
+        }
+        selectionSibling = Instantiate(TypeSelectionPanel, transform.parent).GetComponent<SelectionSibling>();
         selectionSibling.transform.SetSiblingIndex(transform.GetSiblingIndex()+1);
+        selectionSibling.Init();
+
+        selType = true;
+        selStart = selEnd = false;
     }
 
     public void OnDelete()
@@ -65,38 +82,29 @@ public class Attack : MonoBehaviour
         }
     }
 
-    public void OnSelectDir(TextMeshProUGUI tmp)
+    private void DestroySelectionSibling()
     {
-        string direction = tmp.text;
-        if (Enum.TryParse(direction, true, out AttackDirection parsedDirection))
+        if (selectionSibling != null) Destroy(selectionSibling.gameObject);
+    }
+
+    public void OnSelectDir(AttackDirection dir)
+    {
+        if (selStart)
         {
-            SetDirection(start, parsedDirection);
+            AttackStartDirection = dir;
+            StartDirTMP.text = dir.ToString();
+        }
+        else if (selEnd)
+        {
+            AttackEndDirection = dir;
+            EndDirTMP.text = dir.ToString();
         }
     }
 
-    public void OnSelectType(TextMeshProUGUI tmp)
+    public void OnSelectType(AttackType type)
     {
-        string type = tmp.text;
-        if (Enum.TryParse(type, true, out AttackType parsedType)) SetAttackType(parsedType);
-    }
-
-    private void SetDirection(bool start, AttackDirection direction)
-    {
-        if (start)
-        {
-            StartDirTMP.text = direction.ToString();
-            AttackStartDirection = direction;
-        } else
-        {
-            EndDirTMP.text = direction.ToString();
-            AttackEndDirection = direction;
-        }
-    }
-
-    private void SetAttackType(AttackType type)
-    {
+        attackType = type;
         AttackTypeTMP.text = type.ToString();
-        AttackType = type;
     }
 
     public void ToggleDelete(bool toggle)
