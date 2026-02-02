@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class Attack : MonoBehaviour
 {
+    private ComboCreationManager ccm;
+
     [Header("Selection Panels")]
     [SerializeField] private HorizontalLayoutGroup DirectionSelectionPanel;
     [SerializeField] private HorizontalLayoutGroup TypeSelectionPanel;
@@ -17,13 +19,18 @@ public class Attack : MonoBehaviour
     [SerializeField] private TextMeshProUGUI StartDirTMP;
     [SerializeField] private TextMeshProUGUI EndDirTMP, AttackTypeTMP;
 
-    SelectionSibling selectionSibling;
+    private SelectionSibling selectionSibling;
 
     private bool selStart, selEnd, selType = false;
 
     public AttackDirection AttackStartDirection { get; set; }
     public AttackDirection AttackEndDirection { get; set; }
-    public AttackType attackType { get; set; }
+    public AttackType AttackType { get; set; }
+
+    private void Awake()
+    {
+        ccm = transform.parent.GetComponentInParent<ComboCreationManager>();
+    }
 
     public void OnClickStartDir()
     {
@@ -77,14 +84,15 @@ public class Attack : MonoBehaviour
     {
         if (transform.parent.GetComponentsInChildren<Attack>().Length > 1)
         {
-            if (selectionSibling != null) Destroy(selectionSibling.gameObject);
-            Destroy(gameObject);
+            DestroySelectionSibling();
+            ccm.DeleteAttack(this);
         }
     }
 
-    private void DestroySelectionSibling()
+    public void DestroySelectionSibling()
     {
         if (selectionSibling != null) Destroy(selectionSibling.gameObject);
+        selType = selEnd = selStart = false;
     }
 
     public void OnSelectDir(AttackDirection dir)
@@ -103,7 +111,7 @@ public class Attack : MonoBehaviour
 
     public void OnSelectType(AttackType type)
     {
-        attackType = type;
+        AttackType = type;
         AttackTypeTMP.text = type.ToString();
     }
 

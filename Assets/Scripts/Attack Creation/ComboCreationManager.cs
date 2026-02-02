@@ -13,12 +13,26 @@ public class ComboCreationManager : MonoBehaviour
         AttacksVerticalLayout = GetComponentInChildren<VerticalLayoutGroup>();
     }
 
+    private void OnEnable()
+    {
+        ClearAllChildren();
+    }
+
+    private void OnDisable()
+    {
+        ClearAllChildren();
+    }
+
+    public void ClearAllChildren()
+    {
+        for (int i = AttacksVerticalLayout.transform.childCount - 1; i >= 0; i--)
+            Destroy(AttacksVerticalLayout.transform.GetChild(i).gameObject);
+    }
+
     public void NewCombo()
     {
-        foreach(Transform t in AttacksVerticalLayout.transform) Destroy(t.gameObject);
         newCombo =  new();
         AddAttack();
-        newCombo[0].ToggleDelete(false);
     }
 
     public void SaveCombo()
@@ -29,11 +43,32 @@ public class ComboCreationManager : MonoBehaviour
     public void CancelCombo()
     {
         newCombo = null;
+
     }
 
     public void AddAttack()
     {
+        SelectionSibling[] selectionSiblings = AttacksVerticalLayout.GetComponentsInChildren<SelectionSibling>();
+
+        if (selectionSiblings.Length > 0)
+        {
+            if (AttacksVerticalLayout.transform.GetChild(selectionSiblings[0].transform.GetSiblingIndex()-1).TryGetComponent<Attack>(out var selectedAttack))
+            {
+                selectedAttack.DestroySelectionSibling();
+            }
+        }
+
         newCombo.Add(Instantiate(AttackHorizontalLayout, AttacksVerticalLayout.transform).GetComponent<Attack>());
+
+        OnListModified();
+    }
+
+    public void DeleteAttack(Attack attack)
+    {
+        newCombo.Remove(attack);
+        Destroy(attack.gameObject);
+
+        OnListModified();
     }
 
     private void EditAttack(Attack attack, AttackDirection? startDir, AttackDirection? endDir)
@@ -44,17 +79,17 @@ public class ComboCreationManager : MonoBehaviour
 
     private void EditAttack(Attack attack, AttackType type)
     {
-        attack.attackType = type;
+        attack.AttackType = type;
     }
 
-    private void OnAttackDeleted()
+    public void OnListModified()
     {
-        Attack[] attacks = GetComponentsInChildren<Attack>();
+        Attack[] attacks = newCombo.ToArray();
         if (attacks.Length == 1)
         {
             attacks[0].ToggleDelete(false);
         }
-        else
+        else if (attacks.Length > 1)
         {
             foreach (Attack attack in attacks)
             {

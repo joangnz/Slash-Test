@@ -1526,9 +1526,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8097867026531305921}
-        m_TargetAssemblyTypeName: AttackCreationCanvasManager, Assembly-CSharp
-        m_MethodName: OnReturnClicked
+      - m_Target: {fileID: 875011391638965003}
+        m_TargetAssemblyTypeName: ComboCreationManager, Assembly-CSharp
+        m_MethodName: AddAttack
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
