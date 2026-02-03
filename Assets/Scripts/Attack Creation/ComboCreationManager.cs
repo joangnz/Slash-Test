@@ -5,8 +5,15 @@ using UnityEngine.UI;
 public class ComboCreationManager : MonoBehaviour
 {
     [SerializeField] HorizontalLayoutGroup AttackHorizontalLayout;
+    [Header("Buttons")]
+    [SerializeField] Button createButton;
+    [SerializeField] Button addButton;
+
     VerticalLayoutGroup AttacksVerticalLayout;
     private List<Attack> newCombo;
+
+    public int maxAttacks = 5;
+    private int completeCount = 0;
 
     private void Awake()
     {
@@ -71,19 +78,27 @@ public class ComboCreationManager : MonoBehaviour
         OnListModified();
     }
 
-    private void EditAttack(Attack attack, AttackDirection? startDir, AttackDirection? endDir)
+    public void OnAttackModified()
     {
-        if (startDir.HasValue) attack.AttackStartDirection = startDir.Value;
-        if (endDir.HasValue) attack.AttackEndDirection = endDir.Value;
-    }
+        completeCount = 0;
+        createButton.interactable = false;
+        Attack[] attacks = newCombo.ToArray();
+        foreach (Attack attack in attacks)
+        {
+            if (attack.Complete) completeCount++;
+            attack.ToggleDelete(true);
+        }
 
-    private void EditAttack(Attack attack, AttackType type)
-    {
-        attack.AttackType = type;
+        if (attacks.Length > 2)
+        {
+            createButton.interactable = completeCount == attacks.Length;
+        }
     }
 
     public void OnListModified()
     {
+        completeCount = 0;
+        createButton.interactable = false;
         Attack[] attacks = newCombo.ToArray();
         if (attacks.Length == 1)
         {
@@ -93,8 +108,16 @@ public class ComboCreationManager : MonoBehaviour
         {
             foreach (Attack attack in attacks)
             {
+                if (attack.Complete) completeCount++;
                 attack.ToggleDelete(true);
             }
+
+            if (attacks.Length > 2)
+            {
+                createButton.interactable = completeCount == attacks.Length;
+            }
         }
+
+        addButton.interactable = attacks.Length < maxAttacks;
     }
 }

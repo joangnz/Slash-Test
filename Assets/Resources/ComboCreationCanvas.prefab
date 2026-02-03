@@ -532,6 +532,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   AttackHorizontalLayout: {fileID: 4508230540014426830, guid: eab90a19892d3024aa0bebbb5ddc09b1, type: 3}
+  createButton: {fileID: 1067455458579642547}
+  addButton: {fileID: 4848967568875210199}
+  maxAttacks: 5
 --- !u!222 &2271524550966307469
 CanvasRenderer:
   m_ObjectHideFlags: 0

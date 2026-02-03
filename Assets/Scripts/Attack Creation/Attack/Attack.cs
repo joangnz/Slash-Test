@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,6 +23,9 @@ public class Attack : MonoBehaviour
     private SelectionSibling selectionSibling;
 
     private bool selStart, selEnd, selType = false;
+    private bool startSelected, endSelected, typeSelected = false;
+
+    public bool Complete { get; set; } = false;
 
     public AttackDirection AttackStartDirection { get; set; }
     public AttackDirection AttackEndDirection { get; set; }
@@ -100,19 +105,26 @@ public class Attack : MonoBehaviour
         {
             AttackStartDirection = dir;
             StartDirTMP.text = dir.ToString();
+            
+            // reset end start direction if changing start (which is handled before-hand, so only check end direction)
+            if (AttackEndDirection == AttackDirection.Thrust)
+            {
+                AttackEndDirection = AttackDirection.North;
+                EndDirBut.interactable = true;
+                EndDirTMP.text = AttackEndDirection.ToString();
+                endSelected = false;
+            }
+            startSelected = true;
         }
         else if (selEnd)
         {
             AttackEndDirection = dir;
             EndDirTMP.text = dir.ToString();
+            endSelected = true;
         }
 
-        if (AttackEndDirection == AttackDirection.Thrust)
-        {
-            AttackEndDirection = AttackDirection.North;
-            EndDirBut.interactable = true;
-            EndDirTMP.text = AttackEndDirection.ToString();
-        }
+        Complete = CheckValid();
+        ccm.OnAttackModified();
     }
 
     public void OnSelectThrust()
@@ -120,12 +132,37 @@ public class Attack : MonoBehaviour
         AttackStartDirection = AttackEndDirection = AttackDirection.Thrust;
         StartDirTMP.text = EndDirTMP.text = AttackDirection.Thrust.ToString();
         EndDirBut.interactable = false;
+        startSelected = endSelected = true;
+
+        Complete = CheckValid();
+        ccm.OnAttackModified();
     }
 
     public void OnSelectType(AttackType type)
     {
         AttackType = type;
         AttackTypeTMP.text = type.ToString();
+        typeSelected = true;
+
+        Complete = CheckValid();
+        ccm.OnAttackModified();
+    }
+
+    private void DisableNearDirections(AttackDirection dir)
+    {
+        if (dir == AttackDirection.Thrust) return;
+
+        var values = Enum.GetValues(typeof(AttackDirection));
+        int i = Array.IndexOf(values, dir);
+
+        int previous, next;
+        previous = i == 0 ? 7 : i-1;
+        next = i == 7 ? 0 : i+1;
+    }
+
+    private bool CheckValid()
+    {
+        return startSelected && endSelected && typeSelected;
     }
 
     public void ToggleDelete(bool toggle)
