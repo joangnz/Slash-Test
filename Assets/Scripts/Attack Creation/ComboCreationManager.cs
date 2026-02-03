@@ -86,7 +86,6 @@ public class ComboCreationManager : MonoBehaviour
         foreach (Attack attack in attacks)
         {
             if (attack.Complete) completeCount++;
-            attack.ToggleDelete(true);
         }
 
         if (attacks.Length > 2)
