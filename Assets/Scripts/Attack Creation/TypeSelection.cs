@@ -27,6 +27,7 @@ public class TypeSelection : MonoBehaviour
         if (Enum.TryParse(type, true, out AttackType parsedType))
         {
             ss.GetAttack().OnSelectType(parsedType);
+            ss.GetAttack().DestroySelectionSibling();
         }
     }
 }

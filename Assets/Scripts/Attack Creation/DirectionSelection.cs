@@ -28,10 +28,18 @@ public class DirectionSelection : MonoBehaviour
     {
         string dir = but.GetComponentInChildren<TextMeshProUGUI>().text;
 
-        if (Enum.TryParse(dir, true, out AttackDirection parsedType))
+        if (Enum.TryParse(dir, true, out AttackDirection parsedDir))
         {
-            Debug.Log(ss.GetAttack() == null);
-            ss.GetAttack().OnSelectDir(parsedType);
+            if (parsedDir == AttackDirection.Thrust)
+            {
+                ss.GetAttack().OnSelectThrust();
+            }
+            else
+            {
+                ss.GetAttack().OnSelectDir(parsedDir);
+            }
+
+            ss.GetAttack().DestroySelectionSibling();
         }
     }
 }

@@ -1,4 +1,3 @@
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -107,6 +106,20 @@ public class Attack : MonoBehaviour
             AttackEndDirection = dir;
             EndDirTMP.text = dir.ToString();
         }
+
+        if (AttackEndDirection == AttackDirection.Thrust)
+        {
+            AttackEndDirection = AttackDirection.North;
+            EndDirBut.interactable = true;
+            EndDirTMP.text = AttackEndDirection.ToString();
+        }
+    }
+
+    public void OnSelectThrust()
+    {
+        AttackStartDirection = AttackEndDirection = AttackDirection.Thrust;
+        StartDirTMP.text = EndDirTMP.text = AttackDirection.Thrust.ToString();
+        EndDirBut.interactable = false;
     }
 
     public void OnSelectType(AttackType type)
