@@ -38,12 +38,12 @@ public class Attack : MonoBehaviour
 
     public void OnClickStartDir()
     {
-        DestroySelectionSibling();
         if (selStart)
         {
-            selStart = false;
+            DestroySelectionSibling();
             return;
         }
+        DestroySelectionSibling();
         selectionSibling = Instantiate(DirectionSelectionPanel, transform.parent).GetComponent<SelectionSibling>();
         selectionSibling.transform.SetSiblingIndex(transform.GetSiblingIndex()+1);
         selectionSibling.Init();
@@ -54,12 +54,12 @@ public class Attack : MonoBehaviour
 
     public void OnClickEndDir()
     {
-        DestroySelectionSibling();
         if (selEnd)
         {
-            selEnd = false;
+            DestroySelectionSibling();
             return;
         }
+        DestroySelectionSibling();
         selectionSibling = Instantiate(DirectionSelectionPanel, transform.parent).GetComponent<SelectionSibling>();
         selectionSibling.transform.SetSiblingIndex(transform.GetSiblingIndex()+1);
         selectionSibling.Init();
@@ -70,12 +70,12 @@ public class Attack : MonoBehaviour
 
     public void OnClickType()
     {
-        DestroySelectionSibling();
         if (selType)
         {
-            selType = false;
+            DestroySelectionSibling();
             return;
         }
+        DestroySelectionSibling();
         selectionSibling = Instantiate(TypeSelectionPanel, transform.parent).GetComponent<SelectionSibling>();
         selectionSibling.transform.SetSiblingIndex(transform.GetSiblingIndex()+1);
         selectionSibling.Init();
