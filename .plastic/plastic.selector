@@ -1,4 +1,0 @@
-repository "Slash Test/Slash Test@20066462163479@cloud"
-  path "/"
-    br "/main"
-    co "/main"
